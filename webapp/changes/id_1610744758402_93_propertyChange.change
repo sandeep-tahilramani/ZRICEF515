@@ -1,0 +1,35 @@
+{
+	"fileName": "id_1610744758402_93_propertyChange",
+	"fileType": "change",
+	"changeType": "propertyChange",
+	"reference": "com.cho.mts.CreamBatchRep.zmts_515_cream_batch_report.Component",
+	"packageName": "$TMP",
+	"content": {
+		"property": "activeIcon",
+		"newValue": "sap-icon://arrow-bottom"
+	},
+	"selector": {
+		"id": "com.cho.mts.CreamBatchRep.zmts_515_cream_batch_report::sap.suite.ui.generic.template.ListReport.view.ListReport::ZC_MTS_515_CBT--listReport-btnExcelExport",
+		"type": "sap.m.OverflowToolbarButton",
+		"idIsLocal": false
+	},
+	"layer": "CUSTOMER_BASE",
+	"texts": {},
+	"namespace": "apps/com.cho.mts.CreamBatchRep.zmts_515_cream_batch_report/changes/",
+	"creation": "2021-01-15T21:05:58.556Z",
+	"originalLanguage": "EN",
+	"conditions": {},
+	"context": "",
+	"support": {
+		"generator": "Change.createInitialFileContent",
+		"service": "",
+		"user": "",
+		"sapui5Version": "1.52.46"
+	},
+	"dependentSelector": {},
+	"validAppVersions": {
+		"creation": "1.0.0",
+		"from": "1.0.0",
+		"to": "1.0.0"
+	}
+}

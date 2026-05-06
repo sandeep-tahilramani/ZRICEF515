@@ -1,0 +1,35 @@
+specVersion: "4.0"
+metadata:
+  name: com.cho.mts.creambatchrep.zmts_515_cream_batch_report
+type: application
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: false
+        backend:
+          - path: /sap
+            url: http://vhhobse0ci.sap.af.lan:44300
+            destination: RISE-SE0
+          - path: /resources/com/cho/mts/CreamBatchRep/zmts_515_cream_batch_report/Component
+            destination: RISE-SE0
+            url: http://vhhobse0ci.sap.af.lan:44300
+            pathPrefix: /sap/bc/lrep/flex/data/~CXGWSyd2YJsSAXY7a6B9ZvkqAyY=~/com.cho.mts.CreamBatchRep.zmts_515_cream_batch_report.Component?version=1.0.0
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+          version: 1.52.48
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        component: com.cho.mts.CreamBatchRep.zmts_515_cream_batch_report
+        ui5Theme: sap_fiori_3

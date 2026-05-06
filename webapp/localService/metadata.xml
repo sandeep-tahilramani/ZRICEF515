@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+	xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+	<edmx:Reference
+		Uri="https://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='S4H')/$value"
+		xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"><edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/></edmx:Reference>
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema Namespace="ZC_MTS_515_CBT_CDS" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+			<EntityType Name="I_MaterialDescriptionType" sap:label="Material Description" sap:value-list="true" sap:content-version="1">
+				<Key><PropertyRef Name="Material"/></Key><Property Name="Material" Type="Edm.String" Nullable="false" MaxLength="40" sap:display-format="UpperCase" sap:label="Material"
+					sap:quickinfo="Material Number"/><Property Name="MaterialDescription" Type="Edm.String" MaxLength="40" sap:label="Material description"/></EntityType>
+			<EntityType Name="I_PlantType" sap:label="Plant" sap:content-version="1">
+				<Key><PropertyRef Name="Plant"/></Key><Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:text="PlantName"
+					sap:label="Plant"/><Property Name="PlantName" Type="Edm.String" MaxLength="30" sap:label="Plant Name"/><Property Name="ValuationArea" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Valuation area"/><Property Name="PlantCustomer" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Customer No. - Plant"
+					sap:quickinfo="Customer Number of Plant"/><Property Name="PlantSupplier" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Supplier No. Plant"
+					sap:quickinfo="Supplier Number of Plant"/><Property Name="FactoryCalendar" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Factory Calendar"
+					sap:quickinfo="Factory calendar key"/><Property Name="DefaultPurchasingOrganization" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase"
+					sap:label="Purch. organization" sap:quickinfo="Purchasing organization"/><Property Name="SalesOrganization" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Sales Organization"
+					sap:quickinfo="Sales Organization for Intercompany Billing"/><Property Name="AddressID" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Address"/><Property Name="PlantCategory" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="Plant cat."
+					sap:quickinfo="Plant category"/><Property Name="DistributionChannel" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Distrib.channel"
+					sap:quickinfo="Distribution channel for intercompany billing"/></EntityType>
+			<EntityType Name="I_StorageLocationType" sap:label="Storage Location" sap:value-list="true" sap:content-version="1">
+				<Key><PropertyRef Name="Plant"/><PropertyRef Name="StorageLocation"/></Key><Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:text="to_Plant/PlantName"
+					sap:label="Plant" sap:value-list="standard"/><Property Name="StorageLocation" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase"
+					sap:text="StorageLocationName" sap:label="Storage location"/><Property Name="StorageLocationName" Type="Edm.String" MaxLength="16" sap:label="Storage Loc. Name" sap:quickinfo="Storage Location Name"/><Property Name="SalesOrganization" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Sales Organization"/><Property Name="DistributionChannel" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Distribution Channel"/><Property Name="Division" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Division"/><Property Name="IsStorLocAuthznCheckActive" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Authorization check"
+					sap:quickinfo="Storage location authorization for goods movements active"/><NavigationProperty Name="to_Plant" Relationship="ZC_MTS_515_CBT_CDS.assoc_BE5383DAFB653A11C6A17794652A43B0"
+					FromRole="FromRole_assoc_BE5383DAFB653A11C6A17794652A43B0" ToRole="ToRole_assoc_BE5383DAFB653A11C6A17794652A43B0"/></EntityType>
+			<EntityType Name="ZC_MTS_515_CBTType" sap:label="Cream Batch Report" sap:content-version="1">
+				<Key><PropertyRef Name="matnr"/><PropertyRef Name="werks"/><PropertyRef Name="lgort"/><PropertyRef Name="charg"/></Key><Property Name="matnr" Type="Edm.String" Nullable="false" MaxLength="40" sap:display-format="UpperCase" sap:required-in-filter="true"
+					sap:label="Material" sap:quickinfo="Material Number" sap:value-list="standard"/><Property Name="werks" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:filter-restriction="single-value"
+					sap:required-in-filter="true" sap:label="Plant" sap:value-list="standard"/><Property Name="lgort" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:required-in-filter="true"
+					sap:label="Storage Location" sap:quickinfo="Storage location" sap:value-list="standard"/><Property Name="charg" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Batch Number"/><Property Name="ersda" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:required-in-filter="true" sap:label="Created On"/><Property Name="ernam" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Created By"
+					sap:quickinfo="Name of Person Responsible for Creating the Object"/></EntityType>
+			<EntityType Name="ZPS_Plant_VHType" sap:label="Plant Value Help" sap:value-list="true" sap:content-version="1">
+				<Key><PropertyRef Name="Plant"/></Key><Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Plant"/><Property Name="Description" Type="Edm.String" MaxLength="30" sap:label="Description" sap:quickinfo="Name"/><Property Name="Street" Type="Edm.String" MaxLength="30" sap:label="Street" sap:quickinfo="Street and House Number"/><Property Name="City" Type="Edm.String" MaxLength="25" sap:label="City"/><Property Name="State" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="State"
+					sap:quickinfo="Region (State, Province, County)"/><Property Name="ZIP" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="ZIP" sap:quickinfo="Postal Code"/><Property Name="Country" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Country" sap:quickinfo="Country Key"/></EntityType>
+			<Association Name="assoc_BE5383DAFB653A11C6A17794652A43B0" sap:content-version="1"><End Type="ZC_MTS_515_CBT_CDS.I_StorageLocationType" Multiplicity="1" Role="FromRole_assoc_BE5383DAFB653A11C6A17794652A43B0"/><End Type="ZC_MTS_515_CBT_CDS.I_PlantType" Multiplicity="1" Role="ToRole_assoc_BE5383DAFB653A11C6A17794652A43B0"/>
+				<ReferentialConstraint>
+					<Principal Role="ToRole_assoc_BE5383DAFB653A11C6A17794652A43B0"><PropertyRef Name="Plant"/></Principal>
+					<Dependent Role="FromRole_assoc_BE5383DAFB653A11C6A17794652A43B0"><PropertyRef Name="Plant"/></Dependent>
+				</ReferentialConstraint>
+			</Association>
+			<EntityContainer Name="ZC_MTS_515_CBT_CDS_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx"><EntitySet Name="I_MaterialDescription" EntityType="ZC_MTS_515_CBT_CDS.I_MaterialDescriptionType" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:content-version="1"/><EntitySet Name="I_Plant" EntityType="ZC_MTS_515_CBT_CDS.I_PlantType" sap:creatable="false" sap:updatable="false" sap:deletable="false"
+				sap:searchable="true" sap:content-version="1"/><EntitySet Name="I_StorageLocation" EntityType="ZC_MTS_515_CBT_CDS.I_StorageLocationType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZC_MTS_515_CBT" EntityType="ZC_MTS_515_CBT_CDS.ZC_MTS_515_CBTType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:requires-filter="true" sap:content-version="1"/><EntitySet Name="ZPS_Plant_VH" EntityType="ZC_MTS_515_CBT_CDS.ZPS_Plant_VHType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:content-version="1"/>
+				<AssociationSet Name="assoc_BE5383DAFB653A11C6A17794652A43B0" Association="ZC_MTS_515_CBT_CDS.assoc_BE5383DAFB653A11C6A17794652A43B0"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="I_StorageLocation" Role="FromRole_assoc_BE5383DAFB653A11C6A17794652A43B0"/><End EntitySet="I_Plant" Role="ToRole_assoc_BE5383DAFB653A11C6A17794652A43B0"/></AssociationSet>
+			</EntityContainer>
+			<Annotations Target="ZC_MTS_515_CBT_CDS.I_StorageLocationType/Plant" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+				<Annotation Term="Common.ValueList">
+					<Record><PropertyValue Property="Label" String="Plant"/><PropertyValue Property="CollectionPath" String="I_Plant"/><PropertyValue Property="SearchSupported" Bool="true"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut"><PropertyValue Property="LocalDataProperty" PropertyPath="Plant"/><PropertyValue Property="ValueListProperty" String="Plant"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="PlantName"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="ZC_MTS_515_CBT_CDS.ZC_MTS_515_CBTType/matnr" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+				<Annotation Term="Common.ValueList">
+					<Record><PropertyValue Property="Label" String="Material Description"/><PropertyValue Property="CollectionPath" String="I_MaterialDescription"/><PropertyValue Property="SearchSupported" Bool="false"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut"><PropertyValue Property="LocalDataProperty" PropertyPath="matnr"/><PropertyValue Property="ValueListProperty" String="matnr"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="Material"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="MaterialDescription"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="ZC_MTS_515_CBT_CDS.ZC_MTS_515_CBTType/werks" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+				<Annotation Term="Common.ValueList">
+					<Record><PropertyValue Property="Label" String="Plant Value Help"/><PropertyValue Property="CollectionPath" String="ZPS_Plant_VH"/><PropertyValue Property="SearchSupported" Bool="false"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut"><PropertyValue Property="LocalDataProperty" PropertyPath="werks"/><PropertyValue Property="ValueListProperty" String="WERKS"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="Plant"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="Description"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="Street"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="City"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="State"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="ZIP"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="Country"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="ZC_MTS_515_CBT_CDS.ZC_MTS_515_CBTType/lgort" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+				<Annotation Term="Common.ValueList">
+					<Record><PropertyValue Property="Label" String="Storage Location"/><PropertyValue Property="CollectionPath" String="I_StorageLocation"/><PropertyValue Property="SearchSupported" Bool="true"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut"><PropertyValue Property="LocalDataProperty" PropertyPath="lgort"/><PropertyValue Property="ValueListProperty" String="lgort"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="Plant"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="StorageLocation"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="StorageLocationName"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="SalesOrganization"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="DistributionChannel"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="Division"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="IsStorLocAuthznCheckActive"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations><atom:link rel="self"
+				href="https://webidecp-h50ad976c.dispatcher.us3.hana.ondemand.com/destinations/FES200/sap/opu/odata/sap/ZC_MTS_515_CBT_CDS/$metadata"
+				xmlns:atom="http://www.w3.org/2005/Atom"/><atom:link rel="latest-version"
+				href="https://webidecp-h50ad976c.dispatcher.us3.hana.ondemand.com/destinations/FES200/sap/opu/odata/sap/ZC_MTS_515_CBT_CDS/$metadata"
+				xmlns:atom="http://www.w3.org/2005/Atom"/></Schema>
+	</edmx:DataServices>
+</edmx:Edmx>
